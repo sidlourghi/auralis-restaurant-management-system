@@ -1,0 +1,31 @@
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.dark .scrollbar-thin::-webkit-scrollbar-track {
+  background: #2d3748;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #F95B00; 
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #F95B00; 
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #F95B00 #f1f1f1; 
+}
+
+.dark .scrollbar-thin {
+  scrollbar-color: #F95B00 #2d3748; 
+}
