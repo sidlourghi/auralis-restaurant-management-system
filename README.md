@@ -1,4 +1,41 @@
+# 🍽️ AURALIS – Restaurant Management System
 
+A full-stack restaurant & fast-food management system that covers staff, orders, stock, finance, reservations, and delivery, with both web and mobile applications. [file:75]
+
+---
+
+## 🌟 Overview
+
+AURALIS is a client–server application designed as a final-year project for managing a modern restaurant. It improves workflow for managers, staff, and clients by providing intuitive tools and user-friendly interfaces. [file:75]
+
+**Main capabilities:**
+
+- Staff & roles management (manager, chef, cashier, waiter, delivery, client). [file:75]
+- Online and in-person client orders. [file:75]
+- Reservation and table management. [file:75]
+- Stock and inventory tracking with reports. [file:75]
+- Finance overview (income, expenses, profits). [file:75]
+- Delivery management for online orders. [file:75]
+
+---
+
+## 🧱 Architecture
+
+- **Backend:** PHP + MySQL (XAMPP) – REST-like server, database access, and business logic. [file:75]
+- **Web Frontend:** HTML, CSS, JavaScript, React, Next.js, Tailwind CSS. [file:75]
+- **Mobile App:** Flutter + Dart for cross-platform client ordering. [file:75]
+- **DBMS:** MySQL with a relational schema derived from UML/ER diagrams. [file:75]
+
+Recommended repo structure (matches your `project` folder):
+
+project/
+backend-php/ # PHP + MySQL backend (XAMPP)
+web-frontend/ # React/Next.js + Tailwind CSS
+mobile-app/ # Flutter application
+docs/
+report.pdf # Project report (this file)
+uml/ # UML, ERD, etc. (optional exports)
+README.md
 ---
 
 ## 👥 Roles & Features
@@ -78,3 +115,35 @@ Main tables include: [file:75]
 
 1. Go to the web frontend folder:
 
+cd web-frontend
+npm install
+npm run dev
+2. Open `http://localhost:3000`
+
+### Mobile App (Flutter)
+
+1. Go to the mobile app folder:
+
+cd mobile-app
+flutter pub get
+flutter run
+
+
+## 🎓 Academic Context
+
+Developed as a final-year application development project at the **University of Jijel, Computer Science Department**, by: [file:75]
+
+- Hafsaoui Aymen  
+- Grine Abdenour  
+- Khen Achref  
+- Gheribi Hakim  
+- Lounnas Mehdi  
+- Lourghi Sid Ahmed  
+
+Supervised by **Dr. El Hillali Kerkouche**. 
+
+---
+
+## 📄 License
+
+Educational project. Not intended for production use without further hardening.
