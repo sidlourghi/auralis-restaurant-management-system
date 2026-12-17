@@ -19,6 +19,7 @@ import {
   RefreshCw,
 } from "lucide-react"
 import { formatDate } from "../components/app/utils"
+import { RecentOrderRowSkeleton } from "../components/app/Skeleton"
 
 interface SalesReportProps {
   darkMode: boolean
@@ -348,16 +349,7 @@ const SalesReport: React.FC<SalesReportProps> = ({
         {isLoading ? (
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
-              <div key={i} className={`rounded-lg p-4 ${darkMode ? "bg-gray-700" : "bg-gray-100"} animate-pulse`}>
-                <div className="flex justify-between items-center">
-                  <div className={`h-5 w-24 rounded-md ${darkMode ? "bg-gray-600" : "bg-gray-200"} mb-2`}></div>
-                  <div className={`h-5 w-16 rounded-md ${darkMode ? "bg-gray-600" : "bg-gray-200"}`}></div>
-                </div>
-                <div className="flex justify-between items-center mt-2">
-                  <div className={`h-4 w-32 rounded-md ${darkMode ? "bg-gray-600" : "bg-gray-200"}`}></div>
-                  <div className={`h-4 w-20 rounded-md ${darkMode ? "bg-gray-600" : "bg-gray-200"}`}></div>
-                </div>
-              </div>
+              <RecentOrderRowSkeleton key={i} darkMode={darkMode} />
             ))}
           </div>
         ) : todayOrders.length === 0 ? (

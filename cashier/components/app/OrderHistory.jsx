@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react"
 import { formatDate, printBills } from "./utils"
+import { OrderRowSkeleton } from "./Skeleton"
 
 const OrderHistory = ({ darkMode, onBack, userData }) => {
   const [orderHistory, setOrderHistory] = useState([])
@@ -354,31 +355,7 @@ const OrderHistory = ({ darkMode, onBack, userData }) => {
       {isLoading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className={`rounded-lg shadow-lg p-4 ${darkMode ? "bg-gray-800" : "bg-white"} border-l-4 border-gray-300 animate-pulse`}
-            >
-              <div className="flex justify-between items-center mb-3">
-                <div>
-                  <div className={`h-5 w-32 rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"} mb-2`}></div>
-                  <div className={`h-3 w-24 rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"} mb-2`}></div>
-                  <div className={`h-3 w-40 rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"}`}></div>
-                </div>
-                <div className="text-right">
-                  <div className={`h-5 w-20 rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"} mb-2`}></div>
-                  <div className={`h-3 w-16 rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"} mb-2`}></div>
-                  <div className={`h-3 w-24 rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"}`}></div>
-                </div>
-              </div>
-              <div className="space-y-2">
-                <div className={`h-3 w-full rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"}`}></div>
-                <div className={`h-3 w-full rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"}`}></div>
-              </div>
-              <div className="flex justify-between mt-4">
-                <div className={`h-4 w-32 rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"}`}></div>
-                <div className={`h-8 w-28 rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"}`}></div>
-              </div>
-            </div>
+            <OrderRowSkeleton key={i} darkMode={darkMode} />
           ))}
         </div>
       ) : filteredOrders.length === 0 ? (
