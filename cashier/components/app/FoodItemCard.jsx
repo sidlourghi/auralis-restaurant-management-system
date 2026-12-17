@@ -1,6 +1,7 @@
 "use client"
 
 import { normalizeImagePath } from "../../lib/image-utils"
+import ProgressiveImage from "./ProgressiveImage"
 
 const FoodItemCard = ({ item, darkMode, addToCart }) => {
   const itemName = item.name
@@ -26,18 +27,8 @@ const FoodItemCard = ({ item, darkMode, addToCart }) => {
       } overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col transform hover:scale-[1.02]`}
     >
       <div className="relative">
-        <div className={`h-38 ${darkMode ? "bg-gray-700" : "bg-gray-100"} overflow-hidden relative`}>
-          <img
-            src={itemImage || fallbackImage}
-            alt={itemName}
-            className="w-full h-full object-contain"
-            onError={(e) => {
-              console.error(`Failed to load image: ${itemImage} for ${itemName}`)
-              e.target.onerror = null
-              e.target.src = fallbackImage
-            }}
-            style={{ objectFit: "cover", aspectRatio: "1/1", maxHeight: "170px" }}
-          />
+        <div className={darkMode ? "bg-gray-700" : "bg-gray-100"} style={{ maxHeight: "170px" }}>
+          <ProgressiveImage src={itemImage || fallbackImage} alt={itemName} fallbackSrc={fallbackImage} />
         </div>
       </div>
       <div className="p-4 flex-1 flex flex-col">
