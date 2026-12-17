@@ -27,6 +27,7 @@ interface DashboardProps {
   onSelectTime: (time: string) => void
   onRefreshReservations: (all: boolean) => void
   onCancelReservation: (id: string) => void
+  cancelling?: boolean
 }
 
 export default function Dashboard({
@@ -40,6 +41,7 @@ export default function Dashboard({
   onSelectTime,
   onRefreshReservations,
   onCancelReservation,
+  cancelling = false,
 }: DashboardProps) {
   const [showingAllReservations, setShowingAllReservations] = useState(false)
   const [showDbInfo, setShowDbInfo] = useState(false)
@@ -336,9 +338,14 @@ export default function Dashboard({
                         >
                           <button
                             onClick={() => onCancelReservation(reservation.id)}
-                            className={`px-3 py-1 text-sm rounded-md ${
-                              darkMode ? "bg-red-600 hover:bg-red-700" : "bg-red-500 hover:bg-red-600"
-                            } text-white transition-colors`}
+                            disabled={cancelling}
+                            className={`px-3 py-1 text-sm rounded-md text-white transition-colors ${
+                              cancelling
+                                ? "bg-gray-400 cursor-not-allowed"
+                                : darkMode
+                                  ? "bg-red-600 hover:bg-red-700"
+                                  : "bg-red-500 hover:bg-red-600"
+                            }`}
                           >
                             Cancel
                           </button>

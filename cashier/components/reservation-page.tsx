@@ -270,48 +270,51 @@ export default function ReservationPage({ darkMode, onBack }: ReservationPagePro
   const confirmCancelReservation = async () => {
     if (!reservationToCancel) return
 
+    const reservation = upcomingReservations.find((res) => res.id === reservationToCancel)
+    if (!reservation) {
+      setShowCancelConfirm(false)
+      setReservationToCancel(null)
+      return
+    }
+
+    const previousReservations = upcomingReservations
+    const previousTableStatus = tableStatusMap[reservation.tableNumber]
+
+    // Optimistic update: reflect the cancellation immediately, roll back on failure.
+    setUpcomingReservations((prev) => prev.filter((res) => res.id !== reservationToCancel))
+    setTableStatusMap((prev) => ({
+      ...prev,
+      [reservation.tableNumber]: "available",
+    }))
+    setError(null)
+    setSuccessMessage("Reservation cancelled successfully")
+    setShowCancelConfirm(false)
+    setReservationToCancel(null)
+    setLoading(true)
+
     try {
-      setLoading(true)
-      setError(null)
+      const response = await fetch(`/api/reservations/${reservationToCancel}`, {
+        method: "DELETE",
+      })
 
-      const reservation = upcomingReservations.find((res) => res.id === reservationToCancel)
+      const data = await response.json()
 
-      if (reservation) {
-        try {
-          const response = await fetch(`/api/reservations/${reservationToCancel}`, {
-            method: "DELETE",
-          })
-
-          const data = await response.json()
-
-          if (!response.ok) {
-            throw new Error("Failed to cancel reservation in database")
-          }
-
-          if (data.success) {
-            setTableStatusMap((prev) => ({
-              ...prev,
-              [reservation.tableNumber]: "available",
-            }))
-
-            setUpcomingReservations((prev) => prev.filter((res) => res.id !== reservationToCancel))
-            setSuccessMessage("Reservation cancelled successfully")
-          } else {
-            throw new Error(data.error || "Failed to cancel reservation")
-          }
-        } catch (error) {
-          setError("Failed to cancel reservation. Please try again.")
-        }
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || "Failed to cancel reservation")
       }
 
       setTimeout(() => setSuccessMessage(null), 3000)
     } catch (error) {
+      setUpcomingReservations(previousReservations)
+      setTableStatusMap((prev) => ({
+        ...prev,
+        [reservation.tableNumber]: previousTableStatus,
+      }))
+      setSuccessMessage(null)
       setError("Failed to cancel reservation. Please try again.")
       setTimeout(() => setError(null), 3000)
     } finally {
       setLoading(false)
-      setShowCancelConfirm(false)
-      setReservationToCancel(null)
     }
   }
 
@@ -388,6 +391,7 @@ export default function ReservationPage({ darkMode, onBack }: ReservationPagePro
           }}
           onRefreshReservations={(fetchAll = false) => fetchReservations(fetchAll)}
           onCancelReservation={handleCancelReservation}
+          cancelling={loading}
         />
       ) : currentView === "tables" ? (
         <TableSelection
