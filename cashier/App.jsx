@@ -45,6 +45,7 @@ import Sidebar from "./components/app/Sidebar"
 
 import OrderHistory from "./components/app/OrderHistory"
 import FoodItemCardComponent from "./components/app/FoodItemCard"
+import { CategoryCardSkeleton, FoodCardSkeleton } from "./components/app/Skeleton"
 
 const CategoryCard = ({ category, isActive, onClick, showViewButton = false, darkMode }) => {
   return (
@@ -756,9 +757,10 @@ const App = ({ userData = null }) => {
                   Food Categories
                 </h1>
                 {isLoadingMenu ? (
-                  <div className="flex items-center justify-center py-12">
-                    <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-500"></div>
-                    <span className="ml-3 text-lg">Loading categories...</span>
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {Array.from({ length: 8 }).map((_, i) => (
+                      <CategoryCardSkeleton key={i} darkMode={darkMode} />
+                    ))}
                   </div>
                 ) : dbCategories.length > 0 ? (
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -842,7 +844,9 @@ const App = ({ userData = null }) => {
                   </button>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                  {filteredMenuItems.length === 0 ? (
+                  {isLoadingMenu ? (
+                    Array.from({ length: 8 }).map((_, i) => <FoodCardSkeleton key={i} darkMode={darkMode} />)
+                  ) : filteredMenuItems.length === 0 ? (
                     <div className="col-span-full text-center py-12">
                       <p className={`text-xl font-medium mb-2 ${darkMode ? "text-gray-400" : "text-gray-500"}`}>
                         No items found
