@@ -2,6 +2,7 @@
 import type { TableStatus } from "./types"
 import { tableCapacities } from "./constants"
 import { Users, Lock } from "lucide-react"
+import { TableGridSkeleton } from "../app/Skeleton"
 
 interface TableLayoutProps {
   darkMode: boolean
@@ -28,20 +29,8 @@ export default function TableLayout({
 }: TableLayoutProps) {
   if (isLoadingTables) {
     return (
-      <div className="flex items-center justify-center h-[600px]">
-        <div className="flex flex-col items-center">
-          <div className="animate-spin h-10 w-10 text-red-500 mb-4">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-              />
-            </svg>
-          </div>
-          <p className={darkMode ? "text-gray-300" : "text-gray-700"}>Loading table data...</p>
-        </div>
+      <div className="relative w-full bg-gradient-to-b from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 rounded-xl overflow-hidden border border-gray-300 dark:border-gray-700 shadow-xl p-6">
+        <TableGridSkeleton darkMode={darkMode} />
       </div>
     )
   }

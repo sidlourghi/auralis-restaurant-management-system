@@ -14,6 +14,7 @@ import {
   Database,
 } from "lucide-react"
 import { useState } from "react"
+import { ReservationRowSkeleton } from "../app/Skeleton"
 
 interface DashboardProps {
   darkMode: boolean
@@ -224,12 +225,7 @@ export default function Dashboard({
             </div>
           </div>
 
-          {isLoadingReservations ? (
-            <div className="flex items-center justify-center py-8">
-              <RefreshCw className="animate-spin h-8 w-8 text-tertiary" />
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
+          <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead>
                   <tr>
@@ -284,7 +280,9 @@ export default function Dashboard({
                   </tr>
                 </thead>
                 <tbody className={`divide-y ${darkMode ? "divide-gray-700" : "divide-gray-200"}`}>
-                  {upcomingReservations.length === 0 ? (
+                  {isLoadingReservations ? (
+                    [1, 2, 3].map((i) => <ReservationRowSkeleton key={i} darkMode={darkMode} columns={6} />)
+                  ) : upcomingReservations.length === 0 ? (
                     <tr>
                       <td
                         colSpan={6}
@@ -381,7 +379,6 @@ export default function Dashboard({
                 ) : null}
               </div>
             </div>
-          )}
         </div>
       </div>
 
