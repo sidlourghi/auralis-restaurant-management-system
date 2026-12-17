@@ -46,6 +46,56 @@ import Sidebar from "./components/app/Sidebar"
 import OrderHistory from "./components/app/OrderHistory"
 import FoodItemCardComponent from "./components/app/FoodItemCard"
 
+const CategoryCard = ({ category, isActive, onClick, showViewButton = false, darkMode }) => {
+  return (
+    <div
+      className={`
+  flex flex-col items-center justify-center
+  min-w-[100px] px-4 py-3
+  ${
+    isActive
+      ? `bg-gradient-to-br from-red-500/10 to-red-500/20 border-2 border-red-500 text-red-500 ${darkMode ? "border-red-400 bg-red-900/20" : ""}`
+      : `${darkMode ? "bg-gray-800 hover:bg-gray-700 border border-gray-700" : "bg-white hover:bg-gray-50 border border-gray-200"}`
+  }
+  rounded-lg
+  cursor-pointer
+  transition-all duration-300
+  hover:shadow-lg
+  transform hover:scale-[1.03]
+  mx-2
+`}
+      onClick={onClick}
+    >
+      <div className={`mb-1 ${isActive ? "text-red-500" : darkMode ? "text-gray-300" : "text-gray-600"}`}>
+        {category.icon}
+      </div>
+      <h3
+        className={`text-sm font-semibold ${isActive ? "text-red-500" : darkMode ? "text-white" : "text-gray-700"}`}
+      >
+        {category.name}
+      </h3>
+      <span className={`text-xs ${isActive ? "text-red-400/80" : darkMode ? "text-gray-400" : "text-gray-500"}`}>
+        {category.count} items
+      </span>
+      {showViewButton && (
+        <button
+          className="mt-2 text-xs px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition-colors font-semibold"
+          onClick={(e) => {
+            e.stopPropagation()
+            onClick()
+          }}
+        >
+          View Items
+        </button>
+      )}
+    </div>
+  )
+}
+
+const FoodItemCard = ({ item, darkMode, addToCart }) => {
+  return <FoodItemCardComponent item={item} darkMode={darkMode} addToCart={addToCart} />
+}
+
 const App = ({ userData = null }) => {
   const [currentView, setCurrentView] = useState("hamburger")
   const [darkMode, setDarkMode] = useState(false)
@@ -533,56 +583,6 @@ const App = ({ userData = null }) => {
 
   const [selectedCategory, setSelectedCategory] = useState("hamburger")
 
-  const CategoryCard = ({ category, isActive, onClick, showViewButton = false }) => {
-    return (
-      <div
-        className={`
-  flex flex-col items-center justify-center
-  min-w-[100px] px-4 py-3
-  ${
-    isActive
-      ? `bg-gradient-to-br from-red-500/10 to-red-500/20 border-2 border-red-500 text-red-500 ${darkMode ? "border-red-400 bg-red-900/20" : ""}`
-      : `${darkMode ? "bg-gray-800 hover:bg-gray-700 border border-gray-700" : "bg-white hover:bg-gray-50 border border-gray-200"}`
-  }
-  rounded-lg
-  cursor-pointer
-  transition-all duration-300
-  hover:shadow-lg
-  transform hover:scale-[1.03]
-  mx-2
-`}
-        onClick={onClick}
-      >
-        <div className={`mb-1 ${isActive ? "text-red-500" : darkMode ? "text-gray-300" : "text-gray-600"}`}>
-          {category.icon}
-        </div>
-        <h3
-          className={`text-sm font-semibold ${isActive ? "text-red-500" : darkMode ? "text-white" : "text-gray-700"}`}
-        >
-          {category.name}
-        </h3>
-        <span className={`text-xs ${isActive ? "text-red-400/80" : darkMode ? "text-gray-400" : "text-gray-500"}`}>
-          {category.count} items
-        </span>
-        {showViewButton && (
-          <button
-            className="mt-2 text-xs px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition-colors font-semibold"
-            onClick={(e) => {
-              e.stopPropagation()
-              setCurrentView(category.id)
-            }}
-          >
-            View Items
-          </button>
-        )}
-      </div>
-    )
-  }
-
-  const FoodItemCard = ({ item }) => {
-    return <FoodItemCardComponent item={item} darkMode={darkMode} addToCart={addToCart} />
-  }
-
   const categorySalesData = calculateCategorySales(orderHistory, categories)
   const totals = calculateTotal(cartItems, discountType, discountValue)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
@@ -772,6 +772,7 @@ const App = ({ userData = null }) => {
                           setCurrentView(category.id)
                         }}
                         showViewButton={true}
+                        darkMode={darkMode}
                       />
                     ))}
                   </div>
@@ -825,6 +826,7 @@ const App = ({ userData = null }) => {
                           category={category}
                           isActive={currentView === category.id}
                           onClick={() => setCurrentView(category.id)}
+                          darkMode={darkMode}
                         />
                       ))}
                     </div>
@@ -851,7 +853,12 @@ const App = ({ userData = null }) => {
                     </div>
                   ) : (
                     filteredMenuItems.map((item, idx) => (
-                      <FoodItemCard key={item.dishID || item.id || idx} item={item} />
+                      <FoodItemCard
+                        key={item.dishID || item.id || idx}
+                        item={item}
+                        darkMode={darkMode}
+                        addToCart={addToCart}
+                      />
                     ))
                   )}
                 </div>
