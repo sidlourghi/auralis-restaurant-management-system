@@ -1,7 +1,9 @@
 "use client"
 
+// No `animate-pulse` here: every caller already nests this inside an
+// `animate-pulse` container, and doubling it compounds the opacity dip.
 export const Skeleton = ({ darkMode, className = "" }) => (
-  <div className={`animate-pulse rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"} ${className}`} />
+  <div className={`rounded-md ${darkMode ? "bg-gray-700" : "bg-gray-200"} ${className}`} />
 )
 
 export const FoodCardSkeleton = ({ darkMode }) => (
@@ -32,7 +34,8 @@ export const CategoryCardSkeleton = ({ darkMode }) => (
   >
     <Skeleton darkMode={darkMode} className="h-6 w-6 rounded-full mb-2" />
     <Skeleton darkMode={darkMode} className="h-3 w-16 mb-1" />
-    <Skeleton darkMode={darkMode} className="h-2 w-10" />
+    <Skeleton darkMode={darkMode} className="h-2 w-10 mb-2" />
+    <Skeleton darkMode={darkMode} className="h-6 w-16 rounded" />
   </div>
 )
 

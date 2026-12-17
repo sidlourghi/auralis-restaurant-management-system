@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react"
 
-const ProgressiveImage = ({ src, alt, fallbackSrc, className = "" }) => {
+const ProgressiveImage = ({ src, alt, fallbackSrc, className = "", style }) => {
   const [loaded, setLoaded] = useState(false)
   const [currentSrc, setCurrentSrc] = useState(src)
   const triedFallback = useRef(false)
@@ -22,7 +22,7 @@ const ProgressiveImage = ({ src, alt, fallbackSrc, className = "" }) => {
   }
 
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ aspectRatio: "1/1" }}>
+    <div className={`relative overflow-hidden ${className}`} style={{ aspectRatio: "1/1", ...style }}>
       <img
         ref={imgRef}
         src={currentSrc || fallbackSrc}

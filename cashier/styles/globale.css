@@ -57,17 +57,20 @@
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
-  /* Instant tactile feedback for every button in the app. Scoped to the
-     bare `button` element so any existing Tailwind active:/hover: utility
-     class (higher specificity) still wins where one is already set. */
-  button:not(:disabled):active {
+  /* Instant tactile feedback for every button in the app. The whole
+     selector is wrapped in :where(), which always contributes zero
+     specificity, so any existing Tailwind active:/hover:/disabled: utility
+     class (specificity >= 0-1-0) already on a button wins outright — this
+     only fills the gap on buttons that have no press/disabled/focus
+     treatment of their own. */
+  :where(button:not(:disabled):active) {
     transform: scale(0.97);
     transition: transform 100ms ease-out;
   }
-  button:disabled {
+  :where(button:disabled) {
     cursor: not-allowed;
   }
-  button:focus-visible {
+  :where(button:focus-visible) {
     outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
   }

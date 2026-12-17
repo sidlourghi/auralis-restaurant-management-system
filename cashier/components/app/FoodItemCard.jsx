@@ -26,10 +26,13 @@ const FoodItemCard = ({ item, darkMode, addToCart }) => {
         darkMode ? "bg-gray-800" : "bg-white"
       } overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col transform hover:scale-[1.02]`}
     >
-      <div className="relative">
-        <div className={darkMode ? "bg-gray-700" : "bg-gray-100"} style={{ maxHeight: "170px" }}>
-          <ProgressiveImage src={itemImage || fallbackImage} alt={itemName} fallbackSrc={fallbackImage} />
-        </div>
+      <div className={`relative ${darkMode ? "bg-gray-700" : "bg-gray-100"}`}>
+        <ProgressiveImage
+          src={itemImage || fallbackImage}
+          alt={itemName}
+          fallbackSrc={fallbackImage}
+          style={{ maxHeight: "170px" }}
+        />
       </div>
       <div className="p-4 flex-1 flex flex-col">
         <div className="flex justify-between items-start mb-2">

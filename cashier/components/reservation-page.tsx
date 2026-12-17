@@ -277,7 +277,6 @@ export default function ReservationPage({ darkMode, onBack }: ReservationPagePro
       return
     }
 
-    const previousReservations = upcomingReservations
     const previousTableStatus = tableStatusMap[reservation.tableNumber]
 
     // Optimistic update: reflect the cancellation immediately, roll back on failure.
@@ -305,11 +304,16 @@ export default function ReservationPage({ darkMode, onBack }: ReservationPagePro
 
       setTimeout(() => setSuccessMessage(null), 3000)
     } catch (error) {
-      setUpcomingReservations(previousReservations)
-      setTableStatusMap((prev) => ({
-        ...prev,
-        [reservation.tableNumber]: previousTableStatus,
-      }))
+      // Merge the reservation back in rather than restoring a stale snapshot,
+      // so a refresh that completed while this request was in flight isn't discarded.
+      setUpcomingReservations((prev) =>
+        prev.some((res) => res.id === reservation.id) ? prev : [...prev, reservation],
+      )
+      setTableStatusMap((prev) =>
+        prev[reservation.tableNumber] === "available"
+          ? { ...prev, [reservation.tableNumber]: previousTableStatus }
+          : prev,
+      )
       setSuccessMessage(null)
       setError("Failed to cancel reservation. Please try again.")
       setTimeout(() => setError(null), 3000)

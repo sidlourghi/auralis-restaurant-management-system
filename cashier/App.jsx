@@ -44,7 +44,7 @@ import { PaymentModal, DiscountModal, WalletDepositModal } from "./components/ap
 import Sidebar from "./components/app/Sidebar"
 
 import OrderHistory from "./components/app/OrderHistory"
-import FoodItemCardComponent from "./components/app/FoodItemCard"
+import FoodItemCard from "./components/app/FoodItemCard"
 import { CategoryCardSkeleton, FoodCardSkeleton } from "./components/app/Skeleton"
 
 const CategoryCard = ({ category, isActive, onClick, showViewButton = false, darkMode }) => {
@@ -91,10 +91,6 @@ const CategoryCard = ({ category, isActive, onClick, showViewButton = false, dar
       )}
     </div>
   )
-}
-
-const FoodItemCard = ({ item, darkMode, addToCart }) => {
-  return <FoodItemCardComponent item={item} darkMode={darkMode} addToCart={addToCart} />
 }
 
 const App = ({ userData = null }) => {
