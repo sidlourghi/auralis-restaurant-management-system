@@ -1,4 +1,5 @@
 "use client"
+import { useState } from "react"
 import { X } from "lucide-react"
 import { paymentMethods, discountTypes } from "./constants"
 
@@ -12,7 +13,19 @@ export const PaymentModal = ({
   totals,
   confirmOrder,
 }) => {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
   if (!isPaymentModalOpen) return null
+
+  const handleConfirm = async () => {
+    if (isSubmitting) return
+    setIsSubmitting(true)
+    try {
+      await confirmOrder(isOrderServed)
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[1000]">
@@ -82,15 +95,15 @@ export const PaymentModal = ({
               <span className="text-coral-500">DA{totals.total}</span>
             </div>
             <button
-              onClick={() => confirmOrder(isOrderServed)}
-              disabled={!selectedPaymentMethod}
+              onClick={handleConfirm}
+              disabled={!selectedPaymentMethod || isSubmitting}
               className={`w-full py-4 px-4 text-lg ${
-                !selectedPaymentMethod
+                !selectedPaymentMethod || isSubmitting
                   ? "bg-gray-300 cursor-not-allowed text-gray-700"
                   : "bg-primary text-white hover:bg-primary-dark shadow-button hover:shadow-button-hover transform hover:scale-[1.02] active:scale-[0.98]"
               } rounded-lg transition-all duration-200 mt-4 font-semibold`}
             >
-              Confirm Payment
+              {isSubmitting ? "Processing..." : "Confirm Payment"}
             </button>
           </div>
         </div>

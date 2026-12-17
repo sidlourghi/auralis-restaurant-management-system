@@ -1,7 +1,13 @@
 // showNotif
-export const showNotification = (message) => {
+const NOTIFICATION_COLORS = {
+  info: "bg-yellow-500",
+  success: "bg-green-500",
+  error: "bg-red-500",
+}
+
+export const showNotification = (message, type = "info") => {
   const notification = document.createElement("div")
-  notification.className = `fixed top-4 right-4 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-lg z-50`
+  notification.className = `fixed top-4 right-4 ${NOTIFICATION_COLORS[type] || NOTIFICATION_COLORS.info} text-white px-4 py-2 rounded-lg shadow-lg z-50`
   notification.textContent = message
   document.body.appendChild(notification)
 

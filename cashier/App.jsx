@@ -450,6 +450,8 @@ const App = ({ userData = null }) => {
       state: skipPayment ? "pending" : "delivered",
     }
 
+    let dbSaveFailed = false
+
     if (!skipPayment) {
       const transaction = {
         id: `txn-${Date.now()}`,
@@ -495,6 +497,7 @@ const App = ({ userData = null }) => {
 
         if (!result.success) {
           console.error("Failed to save order to database:", result.message)
+          dbSaveFailed = true
         } else {
           console.log("Order saved to database with ID:", result.orderId)
           const historyResponse = await fetch(`/api/orders?userId=${userId}`)
@@ -505,6 +508,7 @@ const App = ({ userData = null }) => {
         }
       } catch (error) {
         console.error("Error saving order to database:", error)
+        dbSaveFailed = true
       }
     }
 
@@ -517,13 +521,22 @@ const App = ({ userData = null }) => {
     }
     setIsPaymentModalOpen(false)
     setSelectedPaymentMethod(null)
-    baseShowNotification(
-      isServed
-        ? "Payment for served order completed!"
-        : skipPayment
-          ? "Order saved (pay later)"
-          : "Order completed successfully!",
-    )
+
+    if (dbSaveFailed) {
+      baseShowNotification(
+        "Payment taken, but saving the order to the system failed. Please check Order History or notify a manager.",
+        "error",
+      )
+    } else {
+      baseShowNotification(
+        isServed
+          ? "Payment for served order completed!"
+          : skipPayment
+            ? "Order saved (pay later)"
+            : "Order completed successfully!",
+        "success",
+      )
+    }
   }
 
   const handleWalletDeposit = () => {
